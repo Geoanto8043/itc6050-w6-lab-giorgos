@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw_bookstore_george
+    tables:
+      - name: authors
+      - name: books
+      - name: orders

@@ -1,0 +1,39 @@
+version: 2
+models:
+  - name: fct_orders
+    description: >
+      One row per order. Joins orders to books and authors.
+      Use this model for revenue analysis and reading trend reports.
+    columns:
+      - name: order_id
+        description: "Primary key. Unique per order."
+        tests:
+          - unique
+          - not_null
+      - name: total_usd
+        description: "Order total in USD."
+      - name: book_title
+        description: "Title of the book ordered."
+      - name: author_name
+        description: "Full name of the book's author."
+      - name: genre
+        description: "Literary genre of the book."
+  - name: agg_sales_by_genre
+    description: >
+      One row per genre. Aggregates orders, books sold, revenue and average rating.
+      Use this model for genre performance analysis.
+    columns:
+      - name: genre
+        description: "Literary genre."
+      - name: category
+        description: "Broad category from the genre_map seed."
+      - name: is_fiction
+        description: "Whether the genre is fiction (true/false)."
+      - name: total_orders
+        description: "Number of orders for this genre."
+      - name: books_sold
+        description: "Total quantity of books sold."
+      - name: total_revenue
+        description: "Total revenue in USD."
+      - name: avg_rating
+        description: "Average book rating for this genre."
